@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172b4d">
+<title>Cognova | TASK Prompt Studio</title>
+<style>
+:root{--ink:#172b4d;--muted:#66758d;--paper:#fbfaf7;--white:#fff;--teal:#167c80;--mint:#e4f3ef;--coral:#f28b72;--yellow:#f5cf72;--lav:#eeeafb;--line:#e6e8ec;--shadow:0 12px 34px rgba(23,43,77,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit}.wrap{width:min(1120px,92%);margin:auto}.topbar{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.02em}.mark{width:38px;height:38px;border-radius:12px;background:var(--ink);color:white;display:grid;place-items:center;font-weight:900;font-size:19px}.brand small{display:block;color:var(--muted);font-weight:600;font-size:10px;letter-spacing:.17em}.navlinks{display:flex;gap:22px;font-size:13px;color:var(--muted);font-weight:650}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--teal)}
+.hero{padding:76px 0 64px;background:radial-gradient(circle at 85% 15%,#f7e8c8 0,transparent 26%),linear-gradient(135deg,#edf6f2 0%,#fbfaf7 65%)}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid #dcebe6;padding:7px 12px;border-radius:99px;color:var(--teal);font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.055em;max-width:760px;margin:22px 0 18px}.hero h1 span{color:var(--teal)}.hero p{max-width:650px;color:#53637b;font-size:18px;margin:0 0 26px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:13px 19px;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:.18s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--ink);color:white}.secondary{background:white;border:1px solid var(--line);color:var(--ink)}.teal{background:var(--teal);color:white}.tiny{font-size:12px;color:var(--muted);margin-top:15px}
+.section{padding:66px 0}.section-head{max-width:700px;margin-bottom:28px}.kicker{font-size:11px;color:var(--teal);font-weight:900;letter-spacing:.16em;text-transform:uppercase}.section h2{font-size:clamp(29px,4vw,42px);line-height:1.1;letter-spacing:-.035em;margin:9px 0 10px}.section-head p{color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.step{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px rgba(23,43,77,.03)}.num{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--mint);color:var(--teal);font-weight:900}.step h3{font-size:16px;margin:13px 0 5px}.step p{font-size:13px;color:var(--muted);margin:0}
+.task-band{background:var(--ink);color:white;padding:30px;border-radius:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.task-band article{border-right:1px solid #ffffff26;padding-right:15px}.task-band article:last-child{border:0}.task-band b{display:block;color:#f5cf72;font-size:22px;margin-bottom:5px}.task-band p{font-size:13px;color:#d5deea;margin:0}
+.builder{background:#f0f3f2}.builder-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}.panel h3{margin:0 0 5px;font-size:19px}.sub{font-size:13px;color:var(--muted);margin:0 0 20px}.field{margin:17px 0}.field label{display:block;font-weight:800;font-size:13px;margin-bottom:7px}.hint{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px}.field input,.field textarea,.field select{width:100%;border:1px solid #dce1e7;border-radius:10px;padding:12px 13px;font:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none}.field textarea{min-height:82px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #167c8019}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #dce1e7;background:white;border-radius:99px;padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer}.chip.active{background:var(--mint);border-color:#9dcfc2;color:#11696c}.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.check{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#46556c}.check input{accent-color:var(--teal);margin-top:3px}.divider{border:0;border-top:1px solid var(--line);margin:22px 0}.preview{position:sticky;top:92px}.preview-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.live{font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}.prompt{white-space:pre-wrap;background:#f7f8fa;border:1px solid var(--line);border-radius:13px;padding:17px;min-height:420px;max-height:620px;overflow:auto;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#34445c}.preview-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.preview-actions .btn{flex:1}.note{background:#fff8e8;border:1px solid #f2dfac;padding:13px 15px;border-radius:12px;font-size:12px;color:#6d5927;margin-top:15px}
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.idea{background:white;border:1px solid var(--line);border-radius:17px;padding:19px}.emoji{font-size:25px}.idea h3{margin:8px 0 4px;font-size:16px}.idea p{margin:0 0 14px;color:var(--muted);font-size:13px}.idea button{border:0;background:var(--lav);color:#544b8a;padding:8px 11px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer}
+.fixlist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.fix{display:flex;justify-content:space-between;gap:12px;align-items:center;background:white;border:1px solid var(--line);padding:13px 15px;border-radius:12px;font-size:13px}.fix button{border:0;background:var(--mint);color:var(--teal);padding:7px 10px;border-radius:8px;font-weight:800;cursor:pointer;white-space:nowrap}
+.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tick{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;gap:10px;font-size:13px}.tick input{accent-color:var(--teal);margin-top:4px}.progress{height:7px;background:#e5e9ed;border-radius:99px;margin:17px 0 8px;overflow:hidden}.bar{height:100%;width:0;background:var(--teal);transition:.2s}.count{font-size:12px;color:var(--muted)}
+footer{background:var(--ink);color:white;padding:34px 0;margin-top:30px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot p{margin:4px 0 0;color:#b9c5d5;font-size:12px}.foot strong{font-size:19px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:white;padding:11px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){.navlinks{display:none}.steps{grid-template-columns:repeat(2,1fr)}.builder-grid{grid-template-columns:1fr}.preview{position:static}.task-band{grid-template-columns:1fr}.task-band article{border-right:0;border-bottom:1px solid #ffffff26;padding:0 0 15px}.task-band article:last-child{border:0;padding:0}.ideas{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.hero{padding:55px 0}.section{padding:48px 0}.steps,.ideas,.fixlist,.checklist,.two{grid-template-columns:1fr}.panel{padding:18px}.hero p{font-size:16px}.foot{display:block}.foot p{margin-top:8px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+  <div class="brand"><div class="mark">C</div><div>COGNOVA<small>LEARNING • DESIGN • AI</small></div></div>
+  <nav class="navlinks"><a href="#how">How it works</a><a href="#task">TASK framework</a><a href="#builder">Prompt studio</a><a href="#check">Quality check</a></nav>
+  <a class="btn primary" href="#builder">Build a prompt ↗</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">✦ COGNOVA WORKSHOP TOOLKIT</span>
+  <h1>From teaching idea<br>to <span>playable game.</span></h1>
+  <p>A simple prompt-building studio for teachers. Describe what your learners need, use the TASK framework, and create a clear instruction for Gemini Canvas to build your classroom game.</p>
+  <div class="actions"><a class="btn primary" href="#builder">Start building your prompt →</a><a class="btn secondary" href="#how">See how it works</a></div>
+  <div class="tiny">PEDAGOGY FIRST · TEACHER-LED · BUILT FOR YOUR CLASSROOM</div>
+</div></section>
+
+<section class="section" id="how"><div class="wrap">
+  <div class="section-head"><div class="kicker">Your workshop workflow</div><h2>Four steps. One classroom-ready game.</h2><p>You bring the learning goal. Gemini Canvas helps turn it into an interactive experience. You remain the designer, reviewer and decision-maker.</p></div>
+  <div class="steps">
+    <article class="step"><div class="num">01</div><h3>Plan the learning</h3><p>Choose a topic, identify what students should practise, and decide what success looks like.</p></article>
+    <article class="step"><div class="num">02</div><h3>Build with TASK</h3><p>Complete the short fields below. Your prompt is assembled as you work.</p></article>
+    <article class="step"><div class="num">03</div><h3>Generate in Canvas</h3><p>Copy your prompt into Gemini Canvas and ask it to create the complete playable game.</p></article>
+    <article class="step"><div class="num">04</div><h3>Play, test & improve</h3><p>Try it as a student, check the content and functionality, then refine before sharing.</p></article>
+  </div>
+</div></section>
+
+<section class="section" id="task"><div class="wrap">
+  <div class="section-head"><div class="kicker">The Cognova prompt method</div><h2>Meet the TASK framework.</h2><p>Three clear ingredients help Gemini understand what you want it to build—and why.</p></div>
+  <div class="task-band">
+    <article><b>T — Task</b><p>Define the learning task and the game students will play. What should they learn, practise, revise or demonstrate?</p></article>
+    <article><b>A — Audience & context</b><p>Describe the learners: grade, subject, ability, prior knowledge, class context and available devices.</p></article>
+    <article><b>S — Specify the output</b><p>Describe the game experience: screens, rules, interactions, feedback, scoring, accessibility and what a finished game must do.</p></article>
+  </div>
+</div></section>
+
+<section class="section builder" id="builder"><div class="wrap">
+  <div class="section-head"><div class="kicker">Interactive prompt studio</div><h2>Let's build your game prompt.</h2><p>Fill in what you know. You can leave optional fields blank. Your prompt will update automatically on the right.</p></div>
+  <div class="builder-grid">
+    <div class="panel">
+      <h3>01 / T — Task</h3><p class="sub">Start with the learning, then choose a game format.</p>
+      <div class="field"><label for="topic">What topic or concept will students learn or practise? *</label><input id="topic" placeholder="e.g. Fractions, photosynthesis, the water cycle"></div>
+      <div class="field"><label for="goal">What should students be able to do by the end? *</label><textarea id="goal" placeholder="e.g. Identify equivalent fractions and explain how they are related."></textarea></div>
+      <div class="field"><label>Choose a game type</label><div class="chips" id="gameTypes">
+        <button class="chip active" data-value="Quiz challenge">Quiz challenge</button><button class="chip" data-value="Escape room">Escape room</button><button class="chip" data-value="Matching game">Matching game</button><button class="chip" data-value="Adventure / quest">Adventure / quest</button><button class="chip" data-value="Sorting game">Sorting game</button><button class="chip" data-value="Word / concept game">Word / concept game</button><button class="chip" data-value="Teacher's choice">Teacher's choice</button>
+      </div></div>
+      <div class="field"><label for="taskDetails">What should players actually do? <span class="hint">Describe the activity, challenge or question types.</span></label><textarea id="taskDetails" placeholder="e.g. Solve fraction questions, choose the correct visual model and unlock the next level."></textarea></div>
+      <hr class="divider">
+      <h3>02 / A — Audience & context</h3><p class="sub">Help Gemini pitch the language and difficulty at the right level.</p>
+      <div class="two">
+        <div class="field"><label for="grade">Grade / year *</label><input id="grade" placeholder="e.g. Grade 6 / Year 7"></div>
+        <div class="field"><label for="subject">Subject *</label><input id="subject" placeholder="e.g. Science"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="ability">Learner level</label><select id="ability"><option>Mixed ability</option><option>Beginner / needs support</option><option>Developing</option><option>Confident / advanced</option><option>Not sure — use an age-appropriate level</option></select></div>
+        <div class="field"><label for="duration">Play time</label><select id="duration"><option>5–10 minutes</option><option>10–15 minutes</option><option>15–20 minutes</option><option>20–30 minutes</option><option>Flexible</option></select></div>
+      </div>
+      <div class="field"><label for="context">Additional learner or classroom context</label><textarea id="context" placeholder="e.g. 28 students; English is an additional language; students have studied the topic once."></textarea></div>
+      <div class="field"><label for="prior">What do students already know? (optional)</label><input id="prior" placeholder="e.g. They can identify numerator and denominator."></div>
+      <hr class="divider">
+      <h3>03 / S — Specify the output</h3><p class="sub">Tell Gemini what the finished game should include and how it should behave.</p>
+      <div class="field"><label>Choose the features you want</label><div class="checkgrid" id="features">
+        <label class="check"><input type="checkbox" value="A clear welcome screen with game title and simple instructions" checked> Welcome screen & instructions</label>
+        <label class="check"><input type="checkbox" value="Multiple levels that progress from easier to more challenging" checked> Levels / progression</label>
+        <label class="check"><input type="checkbox" value="Immediate feedback explaining why an answer is correct or incorrect" checked> Instant explanatory feedback</label>
+        <label class="check"><input type="checkbox" value="A score system and visible progress indicator" checked> Score & progress</label>
+        <label class="check"><input type="checkbox" value="A final results screen with a summary of performance" checked> Results screen</label>
+        <label class="check"><input type="checkbox" value="A replay or try-again option"> Replay / try again</label>
+        <label class="check"><input type="checkbox" value="Hints that support learning without immediately giving away the answer"> Hints</label>
+        <label class="check"><input type="checkbox" value="A short explanation or worked example after difficult questions"> Worked examples</label>
+        <label class="check"><input type="checkbox" value="A teacher answer key or answer guide"> Teacher answer guide</label>
+        <label class="check"><input type="checkbox" value="A simple celebratory completion moment"> Celebration</label>
+      </div></div>
+      <div class="field"><label for="look">Visual style (optional)</label><input id="look" placeholder="e.g. Bright and playful, space theme, calm minimal design"></div>
+      <div class="field"><label>Where will the game be used?</label><div class="chips" id="devices"><button class="chip active" data-value="Laptop / desktop">Laptop / desktop</button><button class="chip" data-value="Mobile / tablet">Mobile / tablet</button><button class="chip" data-value="Projector / interactive board">Projector / interactive board</button><button class="chip" data-value="All devices">All devices</button></div></div>
+      <hr class="divider">
+      <h3>Extra guidance</h3><p class="sub">These optional guardrails help keep the game useful and safe.</p>
+      <div class="field"><label>Include these guardrails</label><div class="checkgrid" id="guards">
+        <label class="check"><input type="checkbox" value="Use accurate subject content and do not invent facts" checked> Accurate subject content</label>
+        <label class="check"><input type="checkbox" value="Use age-appropriate language and reading level" checked> Age-appropriate language</label>
+        <label class="check"><input type="checkbox" value="Do not collect names, email addresses or personal information" checked> No personal information</label>
+        <label class="check"><input type="checkbox" value="Make all buttons and interactions functional; do not include decorative controls that do nothing" checked> Every control must work</label>
+        <label class="check"><input type="checkbox" value="Make the layout responsive and usable on the selected device(s)" checked> Responsive layout</label>
+        <label class="check"><input type="checkbox" value="Use inclusive, culturally respectful examples and visuals" checked> Inclusive examples</label>
+      </div></div>
+      <div class="field"><label for="source">Source material or content to use (optional)</label><textarea id="source" placeholder="Paste key notes, vocabulary, facts, questions or a short extract. You can also attach your worksheet, notes or textbook pages directly in Gemini."></textarea><span class="hint">If you attach a file in Gemini, tell Gemini to use that attachment as the source of truth.</span></div>
+      <div class="field"><label for="extra">Anything else Gemini should know?</label><textarea id="extra" placeholder="e.g. Use British spelling. Avoid timers. Include 8 questions. Do not make the game too competitive."></textarea></div>
+      <div class="actions"><button class="btn secondary" id="reset">↺ Reset builder</button><button class="btn teal" id="copyBottom">Copy my prompt →</button></div>
+    </div>
+    <aside class="panel preview">
+      <div class="preview-top"><div><div class="live">● Live preview</div><h3>Your Gemini Canvas prompt</h3></div><span class="eyebrow">TASK</span></div>
+      <p class="sub">This prompt tells Gemini Canvas to build the actual game, not just describe one.</p>
+      <div class="prompt" id="output" aria-live="polite"></div>
+      <div class="preview-actions"><button class="btn teal" id="copy">Copy prompt ⧉</button><button class="btn secondary" id="gemini">Open Gemini ↗</button></div>
+      <div class="note"><b>Remember:</b> If you have a worksheet, textbook page or other source, attach it in Gemini before pasting your prompt. Review every question and test the whole game before sharing it with students.</div>
+    </aside>
+  </div>
+</div></section>
+
+<section class="section" id="ideas"><div class="wrap">
+  <div class="section-head"><div class="kicker">Need a starting point?</div><h2>Pick an idea. Make it yours.</h2><p>These examples are starting points—not fixed templates. Select one to load a sample into the builder and then adapt it to your own learners.</p></div>
+  <div class="ideas">
+    <article class="idea"><div class="emoji">🔐</div><h3>The Science Escape Room</h3><p>Students solve concept questions to unlock clues and move through a series of challenges.</p><button data-preset="escape">Use this idea ↗</button></article>
+    <article class="idea"><div class="emoji">🚀</div><h3>Maths Mission</h3><p>Learners complete short maths challenges, earn points and progress through levels.</p><button data-preset="math">Use this idea ↗</button></article>
+    <article class="idea"><div class="emoji">🧩</div><h3>Vocabulary Match-Up</h3><p>Students match key terms with meanings, examples or images and receive instant feedback.</p><button data-preset="vocab">Use this idea ↗</button></article>
+  </div>
+</div></section>
+
+<section class="section" style="background:#f0f3f2"><div class="wrap">
+  <div class="section-head"><div class="kicker">When your first version needs work</div><h2>Useful fix-it prompts.</h2><p>Copy one instruction at a time into your Gemini Canvas conversation. Test again after each change.</p></div>
+  <div class="fixlist">
+    <div class="fix"><span>Some buttons or features are not working.</span><button data-fix="Test every button and interaction. Identify anything that does not work and fix it. Do not remove existing working features.">Copy fix</button></div>
+    <div class="fix"><span>The questions or answers need correction.</span><button data-fix="Review every question, answer and explanation for subject accuracy. Correct errors and show a brief explanation for each answer.">Copy fix</button></div>
+    <div class="fix"><span>The game is too difficult or too easy.</span><button data-fix="Adjust the language and difficulty for the specified grade and learner level. Keep the learning objective unchanged.">Copy fix</button></div>
+    <div class="fix"><span>The game does not fit a phone screen.</span><button data-fix="Improve the responsive layout for mobile screens. Make text readable, buttons easy to tap and prevent horizontal scrolling.">Copy fix</button></div>
+    <div class="fix"><span>I want more questions or another level.</span><button data-fix="Add one new level with additional questions that assess the same learning objective. Keep the existing design and functionality.">Copy fix</button></div>
+    <div class="fix"><span>A recent change broke something.</span><button data-fix="Undo your last change and restore the previous working version. Then explain what changed.">Copy fix</button></div>
+  </div>
+</div></section>
+
+<section class="section" id="check"><div class="wrap">
+  <div class="section-head"><div class="kicker">Before you share with students</div><h2>Teacher quality check.</h2><p>AI can make mistakes. You are responsible for checking that the game supports the learning goal and works as intended.</p></div>
+  <div class="checklist" id="checks">
+    <label class="tick"><input type="checkbox"> The questions, answers and explanations are accurate.</label>
+    <label class="tick"><input type="checkbox"> The language and difficulty suit my learners.</label>
+    <label class="tick"><input type="checkbox"> I played the game from start to finish.</label>
+    <label class="tick"><input type="checkbox"> All buttons, scoring and feedback work correctly.</label>
+    <label class="tick"><input type="checkbox"> The game works on the device students will use.</label>
+    <label class="tick"><input type="checkbox"> It does not request student names or personal information.</label>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div><div class="count" id="count">0 of 6 checks complete</div>
+</div></section>
+
+<section class="section" style="padding-top:10px"><div class="wrap"><div class="panel" style="background:var(--mint);border:0;box-shadow:none">
+  <div class="kicker">Your next step</div><h2 style="font-size:30px">Take your prompt to Gemini Canvas.</h2>
+  <p style="color:#53637b;max-width:700px">Copy your completed prompt, open Gemini, select Canvas from the tools menu if available, and paste your prompt. Ask Gemini to create the complete interactive game. Preview it, test it, refine it—and only share after your teacher quality check.</p>
+  <a class="btn primary" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini ↗</a>
+  <p class="tiny">Gemini features and menu labels may vary by account, device and availability. Follow the options shown in your own Gemini interface.</p>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><div><strong>COGNOVA</strong><p>Pedagogy first. Purposeful technology. Meaningful learning.</p></div><p>Gemini Canvas Workshop · Teacher Prompt Studio<br>Designed as a Cognova workshop resource</p></div></footer>
+<div class="toast" id="toast">Copied to clipboard!</div>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['topic','goal','taskDetails','grade','subject','ability','duration','context','prior','look','source','extra'];
+let gameType='Quiz challenge',device='Laptop / desktop';
+function selected(id){return [...$(id).querySelectorAll('input:checked')].map(x=>x.value)}
+function val(id){return $(id).value.trim()}
+function build(){
+ const topic=val('topic')||'[Add your topic]';
+ const goal=val('goal')||'[Add the learning objective]';
+ const task=val('taskDetails')||'Create meaningful activities that help students practise and demonstrate the learning objective.';
+ const features=selected('features'); const guards=selected('guards');
+ const context=[val('grade')&&'Grade/year: '+val('grade'),val('subject')&&'Subject: '+val('subject'),'Learner level: '+val('ability'),val('context')&&'Class context: '+val('context'),val('prior')&&'Prior knowledge: '+val('prior'),'Suggested play time: '+val('duration'),'Device(s): '+device].filter(Boolean).join('\n- ');
+ let p=`You are an expert educational game designer and front-end developer. Build a COMPLETE, WORKING, interactive educational game in Gemini Canvas. Do not merely describe the game, provide a plan, or give me code instructions. Create the playable game itself.\n\nMY TASK FRAMEWORK\n\nT — TASK\nTopic: ${topic}\nLearning objective: ${goal}\nGame format: ${gameType}\nWhat players do: ${task}\n\nA — AUDIENCE & CONTEXT\n- ${context}\n\nS — SPECIFY THE OUTPUT\nCreate a polished, student-friendly ${gameType.toLowerCase()} that includes:\n${features.length?features.map(x=>'• '+x).join('\n'):'• A clear start screen, playable activity, feedback and end screen.'}\n\nFUNCTIONAL REQUIREMENTS\n- Build the complete experience, from the welcome screen through gameplay to the final screen.\n- Every visible button and interactive element must work. No placeholder buttons, dead ends or decorative controls pretending to be functional.\n- Provide clear instructions and make it obvious what students should do next.\n- Give immediate, helpful feedback after each response. Do not reveal answers before students attempt a question.\n- Track progress and scores accurately where relevant. Ensure the game can be completed and replayed.\n- Include enough meaningful questions or challenges to practise the stated objective. Vary the questions and avoid repetitive filler.\n- Handle incorrect answers gracefully and allow students to learn from mistakes.\n- Use the selected device layout: ${device}. Make controls easy to use and text readable.\n- Keep the interface uncluttered, visually engaging and age-appropriate.${val('look')?'\n- Visual direction: '+val('look'):''}\n\nQUALITY, SAFETY & CONTENT GUARDRAILS\n${guards.length?guards.map(x=>'• '+x).join('\n'):'• Keep content accurate, age-appropriate and privacy-conscious.'}\n• Do not ask for or store student personal information.\n• Use clear, simple instructions and accessible colour contrast.\n• If any information is missing, make sensible educational design choices rather than stopping to ask questions.\n\nSOURCE MATERIAL\n${val('source')?'Use the following teacher-provided material as the primary source. Keep the questions and answers faithful to it:\n'+val('source'):'If I have attached source material, use it as the primary source of truth. Do not invent facts or claim that content comes from an attachment you cannot access.'}\n\nADDITIONAL TEACHER INSTRUCTIONS\n${val('extra')||'None provided.'}\n\nFINAL INSTRUCTION\nBuild the game now in Canvas. Prioritise learning and usability over visual effects. Before you finish, check the complete student journey, verify the answer logic and make sure every interaction works. Do not stop at a mock-up or static screen.`;
+ $('output').textContent=p;
+ return p;
+}
+fields.forEach(id=>$(id).addEventListener('input',build));
+['features','guards'].forEach(id=>$(id).addEventListener('change',build));
+document.querySelectorAll('#gameTypes .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#gameTypes .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');gameType=b.dataset.value;build()}));
+document.querySelectorAll('#devices .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#devices .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');device=b.dataset.value;build()}));
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copied! Paste it into Gemini Canvas.')}catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Copied! Paste it into Gemini Canvas.')}}
+$('copy').onclick=()=>copy(build());$('copyBottom').onclick=()=>copy(build());$('gemini').onclick=()=>window.open('https://gemini.google.com/','_blank','noopener');
+$('reset').onclick=()=>{fields.forEach(id=>$(id).value='');document.querySelectorAll('#features input,#guards input').forEach(x=>x.checked=false);document.querySelectorAll('#gameTypes .chip').forEach(x=>x.classList.toggle('active',x.dataset.value==='Quiz challenge'));document.querySelectorAll('#devices .chip').forEach(x=>x.classList.toggle('active',x.dataset.value==='Laptop / desktop'));gameType='Quiz challenge';device='Laptop / desktop';build();toast('Builder reset.')};
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
+ const p=b.dataset.preset;
+ if(p==='escape'){ $('topic').value='Ecosystems and food chains';$('goal').value='Explain how energy moves through a food chain and identify producers, consumers and decomposers.';$('taskDetails').value='Students solve science clues and answer questions to unlock each room. Include a mix of multiple choice, sequencing and classification.';gameType='Escape room';}
+ if(p==='math'){ $('topic').value='Equivalent fractions';$('goal').value='Identify and generate equivalent fractions using visual models and simple calculations.';$('taskDetails').value='Students complete a sequence of fraction challenges. Correct answers earn stars and unlock the next stage.';gameType='Quiz challenge';}
+ if(p==='vocab'){ $('topic').value='Key vocabulary for the current unit';$('goal').value='Match each key term to its correct definition and use it in context.';$('taskDetails').value='Create a drag-and-match or tap-to-pair activity with terms, definitions and example sentences.';gameType='Matching game';}
+ document.querySelectorAll('#gameTypes .chip').forEach(x=>x.classList.toggle('active',x.dataset.value===gameType));build();$('builder').scrollIntoView({behavior:'smooth'});
+});
+document.querySelectorAll('[data-fix]').forEach(b=>b.onclick=()=>copy(b.dataset.fix));
+function updateChecks(){const all=[...$('checks').querySelectorAll('input')],n=all.filter(x=>x.checked).length;$('bar').style.width=(n/all.length*100)+'%';$('count').textContent=`${n} of ${all.length} checks complete`;}
+$('checks').addEventListener('change',updateChecks);
+build();updateChecks();
+</script>
+</body></html>
